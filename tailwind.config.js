@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // ——— Semantic surface tokens (2026-09 Nocturne) ———
+        // ——— Semantic surface tokens (role names kept from 2026-09; values = HK Office brand 2026-12) ———
         // Colours are named by ROLE, not by hue, and resolve through CSS custom
         // properties. A section marked `.on-plate` re-declares every role, so the
         // same markup reads correctly on the dark ground and on a lit plate.
@@ -26,8 +26,8 @@ export default {
         'accent-ink':  'rgb(var(--accent-ink) / <alpha-value>)',
       },
       fontFamily: {
-        // Editorial serif display: Fraunces for Latin, Noto Serif JP for kanji/kana.
-        'display': ['"Fraunces Text"', 'Fraunces', '"Noto Serif JP"', '"Noto Serif JP Fallback"', 'serif'],
+        // Display: Shippori Mincho B1 for kanji, kana and Latin (HK Office brand, 2026-12).
+        'display': ['"Shippori Mincho B1"', '"Noto Serif JP Fallback"', 'serif'],
         // Body stays sans for JP readability (elderly patient audience on linked sites).
         'body': ['"Noto Sans JP"', '"Noto Sans JP Fallback"', 'Manrope', '"Manrope Fallback"', 'sans-serif'],
       },

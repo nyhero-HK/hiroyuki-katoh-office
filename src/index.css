@@ -1,5 +1,5 @@
 /* Self-hosted fonts — no external requests to Google.
-   (Fraunces / Noto Serif JP / Noto Sans JP arrive via @fontsource imports in main.jsx;
+   (Shippori Mincho B1 / Noto Sans JP arrive via @fontsource imports in main.jsx;
     Manrope below remains as the Latin body companion.) */
 @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 300; font-display: swap; src: url('/fonts/manrope-300.ttf') format('truetype'); }
 @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/manrope-400.ttf') format('truetype'); }
@@ -36,141 +36,57 @@
 
 
 /* ——————————————————————————————————————————————————————————————
-   Nocturne (2026-09) — role tokens, not hue tokens.
+   HK Office brand (2026-12) — 藍と光、そして朱. Role tokens, not hue tokens.
 
-   The site sits on a dark ground. Exactly one band per page is a lit
-   PLATE, and that band carries `.on-plate`, which re-declares every role
-   below. Markup never names a colour, so the same component is correct on
-   both grounds and a future theme is a change to these two blocks alone.
+   Two modes. PAPER (the ground): paper, 藍 ink, 朱 for numbering and the
+   seal. SCREEN (the night bands, `.on-plate`): night, on-night text, sky
+   light. `.on-plate` re-declares every role, so markup never names a colour
+   and the same component is correct in both modes. Source of truth for the
+   palette: the vault note "HK Office Brand Rules".
    Values are "R G B" triplets so Tailwind's /opacity modifiers still work.
    —————————————————————————————————————————————————————————————— */
 :root {
-  --ground:       12  18  32;   /* page — deep navy */
-  --surface:      20  28  46;   /* lifted band, panels */
-  --surface-2:    16  23  38;   /* close, footer */
-  --line:         38  49  74;   /* hairlines, dividers */
-  --line-strong: 240 241 238;   /* structural rules, stat bands */
-  --content:     240 241 238;   /* headings */
-  --content-2:   205 210 220;   /* body */
-  --content-3:   160 168 184;   /* secondary */
-  --content-4:   131 140 158;   /* captions, muted */
-  --accent:      226 175 106;   /* 琥珀 */
-  --accent-soft: 240 205 158;
-  --accent-ink:   12  18  32;   /* text on an accent fill */
+  --ground:      246 245 241;   /* paper #f6f5f1 */
+  --surface:     255 255 255;   /* paper-raised */
+  --surface-2:   230 233 240;   /* ai-tint, footer */
+  --line:        217 214 207;   /* stone hairline */
+  --line-strong:  31  42  68;   /* 藍 structural rule */
+  --content:      31  42  68;   /* 藍 #1f2a44 headings */
+  --content-2:    46  56  82;   /* body */
+  --content-3:    90  98 117;   /* ai-muted #5a6275 */
+  --content-4:    90  98 117;   /* captions (kept at 5.6:1 on paper) */
+  --accent:      179  49  29;   /* 朱 text #b3311d — numbering, labels */
+  --accent-soft:  29  78 216;   /* cobalt #1d4ed8 — links, second voice */
+  --accent-ink:  255 255 255;   /* text on an accent fill */
 }
 
 .on-plate {
-  --ground:      237 239 243;   /* the lit band — cool paper, not warm bone */
-  --surface:     255 255 255;
-  --surface-2:   226 230 237;
-  --line:        199 206 218;
-  --line-strong:  12  18  32;
-  --content:      12  18  32;
-  --content-2:    40  50  70;
-  --content-3:    78  90 112;
-  --content-4:    94 105 126;
-  --accent:      133  86  16;
-  --accent-soft: 102  66  12;
-  --accent-ink:  240 241 238;
+  --ground:       10  22  51;   /* night #0a1633 */
+  --surface:      18  34  74;
+  --surface-2:    14  28  62;
+  --line:         45  66 120;
+  --line-strong: 156 201 255;   /* sky */
+  --content:     238 243 255;   /* on-night #eef3ff */
+  --content-2:   212 222 245;
+  --content-3:   195 208 236;
+  --content-4:   170 187 222;
+  --accent:      156 201 255;   /* sky */
+  --accent-soft: 238 243 255;
+  --accent-ink:   10  22  51;
 }
 
+/* The brand's one gradient: night → cobalt → sky, on screen bands only. */
+.screen-glow {
+  background:
+    radial-gradient(70% 90% at 85% 105%, rgb(156 201 255 / 0.55) 0%, rgb(29 78 216 / 0.9) 34%, rgb(10 22 51) 72%),
+    rgb(10 22 51);
+}
+.screen-glow-left {
+  background:
+    radial-gradient(60% 120% at 10% 120%, rgb(156 201 255 / 0.45) 0%, rgb(29 78 216 / 0.85) 38%, rgb(10 22 51) 75%),
+    rgb(10 22 51);
+}
 
-/* ——————————————————————————————————————————————————————————————
-   Latin display weight, decoupled from Japanese.
-
-   Fraunces is a high-contrast display serif and reads considerably heavier
-   than Noto Serif JP at the same nominal weight, so headings that mix scripts
-   ("SCS for LCS", "NO-POROSIS", "Clinical English") came out bold-looking
-   while the kana beside them looked right. font-weight is a property of the
-   ELEMENT, not of a script, so it cannot fix one and leave the other.
-
-   This alias family carries a Latin-only unicode-range and maps every
-   requested weight down to Fraunces 300 (700 to 400, so the wordmark keeps
-   some spine). It sits FIRST in the display stack, so Latin glyphs resolve
-   here and Japanese falls through to Noto Serif JP at its real weight.
-   Changing how heavy English looks is now one line: the file each weight
-   points at.
-   —————————————————————————————————————————————————————————————— */
-@font-face {
-  font-family: 'Fraunces Text';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url('/fonts/fraunces-latin-300-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-  font-family: 'Fraunces Text';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url('/fonts/fraunces-latin-300-normal.woff2') format('woff2');
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Fraunces Text';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/fraunces-latin-300-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-  font-family: 'Fraunces Text';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/fraunces-latin-300-normal.woff2') format('woff2');
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Fraunces Text';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/fraunces-latin-300-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-  font-family: 'Fraunces Text';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/fraunces-latin-300-normal.woff2') format('woff2');
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Fraunces Text';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/fraunces-latin-300-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-  font-family: 'Fraunces Text';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/fraunces-latin-300-normal.woff2') format('woff2');
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Fraunces Text';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/fraunces-latin-400-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-  font-family: 'Fraunces Text';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/fraunces-latin-400-normal.woff2') format('woff2');
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
 
 @tailwind base;
 @tailwind components;

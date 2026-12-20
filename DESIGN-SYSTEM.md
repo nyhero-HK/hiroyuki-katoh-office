@@ -1,3 +1,27 @@
+# HK Office brand on this site — 加藤裕幸事務所 (2026-12)
+
+Supersedes the palette of Nocturne (2026-09) below. The **role tokens, the
+`.on-plate` mechanism and every ⛔ rule about them still apply**; only the
+values and the meaning of the two modes changed.
+
+- **Ground = paper mode.** paper `#f6f5f1`, 藍 ink `#1f2a44`, muted `#5a6275`,
+  stone hairlines `#d9d6cf`. `accent` = 朱 text `#b3311d` (numbering, labels);
+  `accent-soft` = cobalt `#1d4ed8`.
+- **`.on-plate` = screen mode (night bands).** night `#0a1633`, on-night text
+  `#eef3ff`, `accent` = sky `#9cc9ff`. Every page's closing band is one; Home
+  also opens on one (hero), so Home has two: hero and close.
+- **The one gradient** is night → cobalt → sky, only on screen bands:
+  `.screen-glow` / `.screen-glow-left` in `src/index.css`.
+- **Type:** display = Shippori Mincho B1 (self-hosted via fontsource); body =
+  Noto Sans JP. Fraunces and Noto Serif JP are no longer loaded.
+- **Mark:** `Monogram` now draws the HK seal (朱 square, white inner rule).
+  It is the only place 朱 is used as a fill.
+- **Not on this site:** the university's name as a section or logo. The
+  professor title may appear in the portrait caption and credentials.
+- Source of truth for the brand: the vault note "HK Office Brand Rules".
+
+---
+
 # Nocturne Design System — 加藤裕幸事務所 (2026-09)
 
 The site sits on a dark ground. Type is bone, the single accent is 琥珀 amber,
