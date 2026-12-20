@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Monogram from './Monogram';
+import Phrase from './Phrase';
 
 const Footer = ({ language }) => {
   const content = {
@@ -73,7 +74,7 @@ const Footer = ({ language }) => {
               </div>
             </div>
             <p className="text-content-3 font-body text-base max-w-md leading-relaxed">
-              {t.officeDesc}
+              <Phrase>{t.officeDesc}</Phrase>
             </p>
             <p className="mt-5 text-sm text-content-4 font-body">
               {t.email}:{' '}
@@ -88,7 +89,7 @@ const Footer = ({ language }) => {
 
           {/* Contents */}
           <div>
-            <h3 className="font-body text-xs font-bold tracking-label uppercase text-accent-soft mb-4">{t.quickLinks}</h3>
+            <h3 className="font-body text-xs font-bold tracking-label uppercase text-accent-soft mb-4"><Phrase>{t.quickLinks}</Phrase></h3>
             <ul className="space-y-2.5 font-body text-[15px]">
               <li><Link to="/" className="text-content-3 hover:text-content transition-colors">{t.nav.home}</Link></li>
               <li><Link to="/about" className="text-content-3 hover:text-content transition-colors">{t.nav.about}</Link></li>
@@ -101,7 +102,7 @@ const Footer = ({ language }) => {
 
           {/* Education sites */}
           <div>
-            <h3 className="font-body text-xs font-bold tracking-label uppercase text-accent-soft mb-4">{t.projects}</h3>
+            <h3 className="font-body text-xs font-bold tracking-label uppercase text-accent-soft mb-4"><Phrase>{t.projects}</Phrase></h3>
             <ul className="space-y-2.5 font-body text-[15px]">
               {projectLinks.map((p) => (
                 <li key={p.name}>
@@ -120,7 +121,7 @@ const Footer = ({ language }) => {
 
           {/* Legal */}
           <div>
-            <h3 className="font-body text-xs font-bold tracking-label uppercase text-accent-soft mb-4">{t.legal}</h3>
+            <h3 className="font-body text-xs font-bold tracking-label uppercase text-accent-soft mb-4"><Phrase>{t.legal}</Phrase></h3>
             <ul className="space-y-2.5 font-body text-[15px]">
               <li><Link to="/privacy-policy" className="text-content-3 hover:text-content transition-colors">{t.privacy}</Link></li>
               <li><Link to="/terms-of-service" className="text-content-3 hover:text-content transition-colors">{t.terms}</Link></li>
@@ -131,8 +132,8 @@ const Footer = ({ language }) => {
 
         {/* 奥付 bottom bar */}
         <div className="mt-12 pt-6 border-t border-line flex flex-col md:flex-row justify-between items-center gap-3">
-          <p className="text-sm text-content-4 font-body">{t.colophon}</p>
-          <p className="text-sm text-content-4 font-body">{t.copyright}</p>
+          <p className="text-sm text-content-4 font-body"><Phrase>{t.colophon}</Phrase></p>
+          <p className="text-sm text-content-4 font-body"><Phrase>{t.copyright}</Phrase></p>
         </div>
       </div>
     </footer>

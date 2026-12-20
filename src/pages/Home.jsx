@@ -7,6 +7,7 @@ import SEO from '../components/SEO';
 import Monogram from '../components/Monogram';
 import { Assemble, Count, Cue, Kinetic, Plane } from '../scroll/devices';
 import { useLerped } from '../scroll/useLerped';
+import Phrase from '../components/Phrase';
 
 const Home = ({ language }) => {
   const content = {
@@ -386,13 +387,13 @@ const Home = ({ language }) => {
                 transition={{ duration: 0.7, ease: 'easeOut' }}
                 className="lg:col-span-7"
               >
-                <p className="section-label mb-6">{t.hero.kicker}</p>
+                <p className="section-label mb-6"><Phrase>{t.hero.kicker}</Phrase></p>
                 <h1 className="text-3xl sm:text-4xl lg:text-[2.9rem] xl:text-5xl font-display font-semibold leading-[1.2] mb-8">
                   <Kinetic still={reduce} lines={[t.hero.title]} delay={0.1} />
                   <Kinetic still={reduce} lines={[t.hero.titleHighlight]} delay={0.22} className="block mt-2" />
                 </h1>
                 <p className="text-lg md:text-lg text-content-3 font-body mb-10 max-w-xl leading-relaxed">
-                  {t.hero.subtitle}
+                  <Phrase>{t.hero.subtitle}</Phrase>
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Link to="/patient-education" className="btn-ink text-lg">
@@ -419,7 +420,7 @@ const Home = ({ language }) => {
                       className="w-full h-auto"
                     />
                     <figcaption className="fig-caption pt-3 px-1">
-                      {t.hero.figCaption}
+                      <Phrase>{t.hero.figCaption}</Phrase>
                     </figcaption>
                   </figure>
                 </Plane>
@@ -438,9 +439,9 @@ const Home = ({ language }) => {
               viewport={{ once: true }}
               className="mb-16 max-w-3xl"
             >
-              <p className="section-label mb-4">{t.projects.label}</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold mb-6">{t.projects.title}</h2>
-              <p className="text-lg text-content-3 font-body leading-relaxed">{t.projects.subtitle}</p>
+              <p className="section-label mb-4"><Phrase>{t.projects.label}</Phrase></p>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold mb-6"><Phrase>{t.projects.title}</Phrase></h2>
+              <p className="text-lg text-content-3 font-body leading-relaxed"><Phrase>{t.projects.subtitle}</Phrase></p>
             </motion.div>
 
             {/* Three site cards */}
@@ -462,12 +463,12 @@ const Home = ({ language }) => {
                 >
                   <div className="flex items-start justify-between mb-1">
                     <h3 className="text-2xl font-display font-semibold text-content group-hover:text-accent transition-colors">
-                      {site.name}
+                      <Phrase>{site.name}</Phrase>
                     </h3>
                     <span className="text-content-4 group-hover:text-accent group-hover:translate-x-1 transition-all font-display" aria-hidden="true">↗</span>
                   </div>
-                  <p className="text-sm font-body font-bold text-accent tracking-wide mb-4">{site.tagline}</p>
-                  <p className="text-content-3 font-body text-base leading-relaxed mb-6 flex-grow">{site.desc}</p>
+                  <p className="text-sm font-body font-bold text-accent tracking-wide mb-4"><Phrase>{site.tagline}</Phrase></p>
+                  <p className="text-content-3 font-body text-base leading-relaxed mb-6 flex-grow"><Phrase>{site.desc}</Phrase></p>
                   <div className="rule-fine pt-4 flex gap-8">
                     {site.stats.map((s) => (
                       <div key={s.label}>
@@ -494,10 +495,10 @@ const Home = ({ language }) => {
               <img src={asumoMark} alt="" aria-hidden="true" className="shrink-0 w-14 h-14" />
               <div className="flex-grow">
                 <h3 className="text-xl font-display font-semibold text-content group-hover:text-accent transition-colors mb-1">
-                  {t.projects.asumo.name}
+                  <Phrase>{t.projects.asumo.name}</Phrase>
                 </h3>
-                <p className="text-sm font-body font-bold text-accent tracking-wide mb-2">{t.projects.asumo.tagline}</p>
-                <p className="text-content-3 font-body text-base leading-relaxed">{t.projects.asumo.desc}</p>
+                <p className="text-sm font-body font-bold text-accent tracking-wide mb-2"><Phrase>{t.projects.asumo.tagline}</Phrase></p>
+                <p className="text-content-3 font-body text-base leading-relaxed"><Phrase>{t.projects.asumo.desc}</Phrase></p>
               </div>
               <span className="shrink-0 font-body font-bold text-sm text-accent group-hover:text-accent whitespace-nowrap">
                 {t.projects.asumo.cta} ↗
@@ -522,9 +523,9 @@ const Home = ({ language }) => {
               </div>
               <div className="flex-grow">
                 <h3 className="text-xl font-display font-semibold text-content group-hover:text-accent transition-colors mb-1">
-                  {t.projects.youtube.name}
+                  <Phrase>{t.projects.youtube.name}</Phrase>
                 </h3>
-                <p className="text-content-3 font-body text-base leading-relaxed">{t.projects.youtube.desc}</p>
+                <p className="text-content-3 font-body text-base leading-relaxed"><Phrase>{t.projects.youtube.desc}</Phrase></p>
               </div>
               <span className="shrink-0 font-body font-bold text-sm text-accent group-hover:text-accent whitespace-nowrap">
                 {t.projects.youtube.cta} ↗
@@ -555,10 +556,10 @@ const Home = ({ language }) => {
                             {['i', 'ii', 'iii', 'iv'][index]}.
                           </span>
                           <h3 className="text-xl md:text-2xl font-display font-semibold mb-3 text-content">
-                            {feature.title}
+                            <Phrase>{feature.title}</Phrase>
                           </h3>
                           <p className="text-content-3 font-body text-base leading-relaxed">
-                            {feature.desc}
+                            <Phrase>{feature.desc}</Phrase>
                           </p>
                         </li>
                       </Assemble>
@@ -585,8 +586,8 @@ const Home = ({ language }) => {
                       {['i', 'ii', 'iii', 'iv'][index]}.
                     </span>
                     <div>
-                      <h3 className="text-lg font-display font-semibold mb-1 text-content">{feature.title}</h3>
-                      <p className="text-content-3 font-body text-sm leading-relaxed">{feature.desc}</p>
+                      <h3 className="text-lg font-display font-semibold mb-1 text-content"><Phrase>{feature.title}</Phrase></h3>
+                      <p className="text-content-3 font-body text-sm leading-relaxed"><Phrase>{feature.desc}</Phrase></p>
                     </div>
                   </motion.li>
                 ))}
@@ -613,11 +614,11 @@ const Home = ({ language }) => {
               viewport={{ once: true }}
               className="mb-20 max-w-3xl"
             >
-              <p className="section-label mb-5 text-accent">{t.services.label}</p>
+              <p className="section-label mb-5 text-accent"><Phrase>{t.services.label}</Phrase></p>
               <h2 className="text-4xl md:text-5xl font-display font-semibold text-content leading-[1.2]">
                 {t.services.titleLines.map((line, i) => (
                   <span key={i} className="inline-block">
-                    {line}
+                    <Phrase>{line}</Phrase>
                   </span>
                 ))}
               </h2>
@@ -649,9 +650,9 @@ const Home = ({ language }) => {
                   </div>
                   <div className="md:col-span-10 max-w-3xl">
                     <h3 className="text-2xl md:text-3xl font-display font-semibold text-content mb-4">
-                      {service.title}
+                      <Phrase>{service.title}</Phrase>
                     </h3>
-                    <p className="text-content-2 font-body leading-relaxed mb-5">{service.desc}</p>
+                    <p className="text-content-2 font-body leading-relaxed mb-5"><Phrase>{service.desc}</Phrase></p>
                     {/* run-on列挙(md+) / 箇条書き(mobile) — 区切りが行頭に落ちないよう項目と一体で折る */}
                     <p className="font-body text-sm text-content-3 leading-loose">
                       {service.details.map((detail, i) => (
@@ -683,8 +684,8 @@ const Home = ({ language }) => {
               viewport={{ once: true }}
               className="mb-16 max-w-3xl"
             >
-              <p className="section-label mb-4">{t.credentials.label}</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold">{t.credentials.title}</h2>
+              <p className="section-label mb-4"><Phrase>{t.credentials.label}</Phrase></p>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold"><Phrase>{t.credentials.title}</Phrase></h2>
             </motion.div>
 
             {/* Stats — set like a data table in a paper */}
@@ -714,12 +715,12 @@ const Home = ({ language }) => {
               viewport={{ once: true }}
               className="max-w-4xl"
             >
-              <h3 className="text-2xl font-display font-semibold mb-8">{t.credentials.highlights.title}</h3>
+              <h3 className="text-2xl font-display font-semibold mb-8"><Phrase>{t.credentials.highlights.title}</Phrase></h3>
               <div className="grid md:grid-cols-2 gap-x-12 gap-y-5">
                 {t.credentials.highlights.items.map((item, index) => (
                   <div key={index} className="flex items-baseline">
                     <span className="shrink-0 text-accent font-display mr-3 select-none" aria-hidden="true">¶</span>
-                    <p className="text-content-2 font-body leading-relaxed">{item}</p>
+                    <p className="text-content-2 font-body leading-relaxed"><Phrase>{item}</Phrase></p>
                   </div>
                 ))}
               </div>
@@ -735,11 +736,11 @@ const Home = ({ language }) => {
                 <Monogram className="text-5xl" />
               </span>
               <h2 className="text-3xl md:text-4xl font-display font-semibold text-content mb-6 leading-snug">
-                <span className="inline-block">{t.cta.titleLines[0]}</span>{' '}
-                <span className="inline-block">{t.cta.titleLines[1]}</span>
+                <span className="inline-block"><Phrase>{t.cta.titleLines[0]}</Phrase></span>{' '}
+                <span className="inline-block"><Phrase>{t.cta.titleLines[1]}</Phrase></span>
               </h2>
               <p className="text-lg text-content-3 font-body mb-12 max-w-2xl mx-auto leading-relaxed">
-                {t.cta.subtitle}
+                <Phrase>{t.cta.subtitle}</Phrase>
               </p>
               <Link to="/support" className="btn-ink text-lg px-10 py-5">
                 {t.cta.button}

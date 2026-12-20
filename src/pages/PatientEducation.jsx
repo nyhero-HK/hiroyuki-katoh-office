@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import asumoMark from '../assets/asumo-mark.svg';
 import SEO from '../components/SEO';
 import Monogram from '../components/Monogram';
+import Phrase from '../components/Phrase';
 
 const PatientEducation = ({ language }) => {
   const content = {
@@ -387,7 +388,7 @@ const PatientEducation = ({ language }) => {
               transition={{ duration: 0.7, ease: 'easeOut' }}
               className="max-w-3xl"
             >
-              <p className="section-label mb-6">{t.hero.kicker}</p>
+              <p className="section-label mb-6"><Phrase>{t.hero.kicker}</Phrase></p>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-semibold leading-[1.2] mb-8">
                 {language === 'ja' ? (
                   <>
@@ -402,7 +403,7 @@ const PatientEducation = ({ language }) => {
                 )}
               </h1>
               <p className="text-lg md:text-lg text-content-3 font-body leading-relaxed">
-                {t.hero.subtitle}
+                <Phrase>{t.hero.subtitle}</Phrase>
               </p>
             </motion.div>
           </div>
@@ -421,15 +422,15 @@ const PatientEducation = ({ language }) => {
               viewport={{ once: true }}
               className="max-w-3xl"
             >
-              <p className="section-label mb-4">§1 {t.mission.title}</p>
+              <p className="section-label mb-4">§1 <Phrase>{t.mission.title}</Phrase></p>
               <blockquote>
                 <p className="text-3xl md:text-4xl font-display font-semibold text-content leading-snug mb-4">
-                  {t.mission.quote}
+                  <Phrase>{t.mission.quote}</Phrase>
                 </p>
                 <footer className="fig-caption mb-8">{t.mission.quoteAuthor}</footer>
               </blockquote>
               <p className="text-lg text-content-3 font-body leading-relaxed border-l-2 border-accent pl-5">
-                {t.mission.content}
+                <Phrase>{t.mission.content}</Phrase>
               </p>
             </motion.div>
           </div>
@@ -445,8 +446,8 @@ const PatientEducation = ({ language }) => {
               viewport={{ once: true }}
               className="mb-16 max-w-3xl"
             >
-              <p className="section-label mb-4">{t.sites.label}</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold">{t.sites.title}</h2>
+              <p className="section-label mb-4"><Phrase>{t.sites.label}</Phrase></p>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold"><Phrase>{t.sites.title}</Phrase></h2>
             </motion.div>
 
             {/* Three site cards */}
@@ -468,17 +469,17 @@ const PatientEducation = ({ language }) => {
                 >
                   <div className="flex items-start justify-between mb-1">
                     <h3 className="text-2xl font-display font-semibold text-content group-hover:text-accent transition-colors">
-                      {site.name}
+                      <Phrase>{site.name}</Phrase>
                     </h3>
                     <span className="text-content-4 group-hover:text-accent group-hover:translate-x-1 transition-all font-display" aria-hidden="true">↗</span>
                   </div>
-                  <p className="text-sm font-body font-bold text-accent tracking-wide mb-4">{site.tagline}</p>
-                  <p className="text-content-3 font-body text-base leading-relaxed mb-6">{site.desc}</p>
+                  <p className="text-sm font-body font-bold text-accent tracking-wide mb-4"><Phrase>{site.tagline}</Phrase></p>
+                  <p className="text-content-3 font-body text-base leading-relaxed mb-6"><Phrase>{site.desc}</Phrase></p>
                   <ul className="rule-fine pt-5 space-y-2.5 mb-6 flex-grow">
                     {site.highlights.map((item, i) => (
                       <li key={i} className="flex items-start text-sm text-content-2 font-body leading-relaxed">
                         <span className="text-accent mr-2.5 select-none" aria-hidden="true">—</span>
-                        {item}
+                        <Phrase>{item}</Phrase>
                       </li>
                     ))}
                   </ul>
@@ -503,10 +504,10 @@ const PatientEducation = ({ language }) => {
               <img src={asumoMark} alt="" aria-hidden="true" className="shrink-0 w-14 h-14" />
               <div className="flex-grow">
                 <h3 className="text-xl font-display font-semibold text-content group-hover:text-accent transition-colors mb-1">
-                  {t.sites.asumo.name}
+                  <Phrase>{t.sites.asumo.name}</Phrase>
                 </h3>
-                <p className="text-sm font-body font-bold text-accent tracking-wide mb-2">{t.sites.asumo.tagline}</p>
-                <p className="text-content-3 font-body text-base leading-relaxed">{t.sites.asumo.desc}</p>
+                <p className="text-sm font-body font-bold text-accent tracking-wide mb-2"><Phrase>{t.sites.asumo.tagline}</Phrase></p>
+                <p className="text-content-3 font-body text-base leading-relaxed"><Phrase>{t.sites.asumo.desc}</Phrase></p>
               </div>
               <span className="shrink-0 font-body font-bold text-sm text-accent group-hover:text-accent whitespace-nowrap">
                 {t.sites.asumo.cta} ↗
@@ -531,9 +532,9 @@ const PatientEducation = ({ language }) => {
               </div>
               <div className="flex-grow">
                 <h3 className="text-xl font-display font-semibold text-content group-hover:text-accent transition-colors mb-1">
-                  {t.sites.youtube.name}
+                  <Phrase>{t.sites.youtube.name}</Phrase>
                 </h3>
-                <p className="text-content-3 font-body text-base leading-relaxed">{t.sites.youtube.desc}</p>
+                <p className="text-content-3 font-body text-base leading-relaxed"><Phrase>{t.sites.youtube.desc}</Phrase></p>
               </div>
               <span className="shrink-0 font-body font-bold text-sm text-accent group-hover:text-accent whitespace-nowrap">
                 {t.sites.youtube.cta} ↗
@@ -552,8 +553,8 @@ const PatientEducation = ({ language }) => {
               viewport={{ once: true }}
               className="mb-16 max-w-3xl"
             >
-              <p className="section-label mb-4">§3 {t.problem.title}</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold">{t.problem.subtitle}</h2>
+              <p className="section-label mb-4">§3 <Phrase>{t.problem.title}</Phrase></p>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold"><Phrase>{t.problem.subtitle}</Phrase></h2>
             </motion.div>
 
             <motion.div
@@ -568,8 +569,8 @@ const PatientEducation = ({ language }) => {
                   <div className="font-display italic text-3xl text-accent mb-4 select-none" aria-hidden="true">
                     {Romans[index]}.
                   </div>
-                  <h3 className="text-2xl font-display font-semibold mb-4 text-content">{item.title}</h3>
-                  <p className="text-content-3 font-body leading-relaxed">{item.desc}</p>
+                  <h3 className="text-2xl font-display font-semibold mb-4 text-content"><Phrase>{item.title}</Phrase></h3>
+                  <p className="text-content-3 font-body leading-relaxed"><Phrase>{item.desc}</Phrase></p>
                 </motion.div>
               ))}
             </motion.div>
@@ -586,12 +587,12 @@ const PatientEducation = ({ language }) => {
               viewport={{ once: true }}
               className="mb-16 max-w-3xl"
             >
-              <p className="section-label mb-4">§4 {t.solution.title}</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold mb-6">{t.solution.subtitle}</h2>
-              <p className="text-lg text-content-3 font-body leading-relaxed">{t.solution.description}</p>
+              <p className="section-label mb-4">§4 <Phrase>{t.solution.title}</Phrase></p>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold mb-6"><Phrase>{t.solution.subtitle}</Phrase></h2>
+              <p className="text-lg text-content-3 font-body leading-relaxed"><Phrase>{t.solution.description}</Phrase></p>
               {t.solution.note && (
                 <p className="text-sm text-content-4 font-body leading-relaxed mt-4 border-l-2 border-accent pl-4">
-                  {t.solution.note}
+                  <Phrase>{t.solution.note}</Phrase>
                 </p>
               )}
             </motion.div>
@@ -607,9 +608,9 @@ const PatientEducation = ({ language }) => {
                     viewport={{ once: true }}
                     className="border-t-2 border-line-strong pt-6 mb-8"
                   >
-                    <h3 className="text-2xl font-display font-semibold text-content">{lib.site}</h3>
+                    <h3 className="text-2xl font-display font-semibold text-content"><Phrase>{lib.site}</Phrase></h3>
                     <p className="text-sm text-content-4 font-body mt-1">
-                      {lib.tagline} · <span className="font-display italic text-content-2">{lib.meta}</span>
+                      {lib.tagline} · <span className="font-display italic text-content-2"><Phrase>{lib.meta}</Phrase></span>
                     </p>
                   </motion.div>
 
@@ -631,13 +632,13 @@ const PatientEducation = ({ language }) => {
                           <span className="shrink-0 w-8 font-display italic text-xl text-content-4 select-none" aria-hidden="true">
                             {romans[index]}.
                           </span>
-                          <h4 className="text-lg font-display font-semibold text-content">{category.title}</h4>
+                          <h4 className="text-lg font-display font-semibold text-content"><Phrase>{category.title}</Phrase></h4>
                         </div>
                         <p className="md:col-span-2 text-sm font-body text-content-4 tracking-wide md:pt-0 pl-12 md:pl-0">
-                          {category.type}
+                          <Phrase>{category.type}</Phrase>
                         </p>
                         <p className="md:col-span-6 text-content-3 font-body text-base leading-relaxed pl-12 md:pl-0">
-                          {category.desc}
+                          <Phrase>{category.desc}</Phrase>
                         </p>
                       </motion.div>
                     ))}
@@ -656,12 +657,12 @@ const PatientEducation = ({ language }) => {
                 className="panel mt-12 p-8"
               >
                 <div className="flex flex-col md:flex-row md:items-baseline gap-4 md:gap-10">
-                  <h4 className="shrink-0 text-lg font-display font-semibold text-content">{t.solution.premium.title}</h4>
+                  <h4 className="shrink-0 text-lg font-display font-semibold text-content"><Phrase>{t.solution.premium.title}</Phrase></h4>
                   <ul className="flex flex-wrap gap-x-8 gap-y-2">
                     {t.solution.premium.items.map((item, index) => (
                       <li key={index} className="flex items-baseline text-sm text-content-2 font-body">
                         <span className="text-accent mr-2.5 select-none" aria-hidden="true">—</span>
-                        {item}
+                        <Phrase>{item}</Phrase>
                       </li>
                     ))}
                   </ul>
@@ -681,8 +682,8 @@ const PatientEducation = ({ language }) => {
               viewport={{ once: true }}
               className="mb-16 max-w-3xl"
             >
-              <p className="section-label mb-4">{t.features.label}</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold">{t.features.title}</h2>
+              <p className="section-label mb-4"><Phrase>{t.features.label}</Phrase></p>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold"><Phrase>{t.features.title}</Phrase></h2>
             </motion.div>
 
             <motion.ol
@@ -698,8 +699,8 @@ const PatientEducation = ({ language }) => {
                     {romans[index]}.
                   </span>
                   <div>
-                    <h3 className="text-xl font-display font-semibold mb-2 text-content">{feature.title}</h3>
-                    <p className="text-content-3 font-body text-base leading-relaxed">{feature.desc}</p>
+                    <h3 className="text-xl font-display font-semibold mb-2 text-content"><Phrase>{feature.title}</Phrase></h3>
+                    <p className="text-content-3 font-body text-base leading-relaxed"><Phrase>{feature.desc}</Phrase></p>
                   </div>
                 </motion.li>
               ))}
@@ -717,9 +718,9 @@ const PatientEducation = ({ language }) => {
               viewport={{ once: true }}
               className="mb-16 max-w-3xl"
             >
-              <p className="section-label mb-4">§6 {t.forProfessionals.subtitle}</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold mb-6">{t.forProfessionals.title}</h2>
-              <p className="text-lg text-content-3 font-body leading-relaxed">{t.forProfessionals.description}</p>
+              <p className="section-label mb-4">§6 <Phrase>{t.forProfessionals.subtitle}</Phrase></p>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold mb-6"><Phrase>{t.forProfessionals.title}</Phrase></h2>
+              <p className="text-lg text-content-3 font-body leading-relaxed"><Phrase>{t.forProfessionals.description}</Phrase></p>
             </motion.div>
 
             <motion.div
@@ -734,12 +735,12 @@ const PatientEducation = ({ language }) => {
                   <div className="font-display italic text-3xl text-accent mb-4 select-none" aria-hidden="true">
                     {Romans[index]}.
                   </div>
-                  <h3 className="text-xl font-display font-semibold mb-5 text-content">{partner.title}</h3>
+                  <h3 className="text-xl font-display font-semibold mb-5 text-content"><Phrase>{partner.title}</Phrase></h3>
                   <ul className="space-y-2.5">
                     {partner.items.map((item, itemIndex) => (
                       <li key={itemIndex} className="flex items-start text-sm text-content-2 font-body leading-relaxed">
                         <span className="text-accent mr-2.5 select-none" aria-hidden="true">—</span>
-                        {item}
+                        <Phrase>{item}</Phrase>
                       </li>
                     ))}
                   </ul>
@@ -758,10 +759,10 @@ const PatientEducation = ({ language }) => {
                 <Monogram dark className="text-5xl" />
               </span>
               <h2 className="text-3xl md:text-4xl font-display font-semibold text-content mb-6 leading-snug">
-                <span className="inline-block">{t.cta.title}</span>
+                <span className="inline-block"><Phrase>{t.cta.title}</Phrase></span>
               </h2>
               <p className="text-lg text-content-3 font-body mb-12 max-w-2xl mx-auto leading-relaxed">
-                {t.cta.subtitle}
+                <Phrase>{t.cta.subtitle}</Phrase>
               </p>
               <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
                 <Link

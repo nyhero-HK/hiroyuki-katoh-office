@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import SEO from '../components/SEO';
 import Monogram from '../components/Monogram';
+import Phrase from '../components/Phrase';
 
 const CONTACT_EMAIL = 'hiroyuki.katoh.office@gmail.com';
 
@@ -145,13 +146,13 @@ const Advisory = ({ language }) => {
               transition={{ duration: 0.7, ease: 'easeOut' }}
               className="max-w-3xl"
             >
-              <p className="section-label mb-6">{t.hero.label}</p>
+              <p className="section-label mb-6"><Phrase>{t.hero.label}</Phrase></p>
               <h1 className="text-4xl md:text-5xl font-display font-semibold leading-[1.2] mb-8">
-                <span className="inline-block">{t.hero.title}</span>
+                <span className="inline-block"><Phrase>{t.hero.title}</Phrase></span>
               </h1>
               {t.hero.lede.map((paragraph) => (
                 <p key={paragraph.slice(0, 24)} className="text-lg text-content-3 font-body leading-relaxed mb-5 last:mb-0">
-                  {paragraph}
+                  <Phrase>{paragraph}</Phrase>
                 </p>
               ))}
             </motion.div>
@@ -172,7 +173,7 @@ const Advisory = ({ language }) => {
               className="mb-16 max-w-3xl"
             >
               <p className="section-label mb-4">§1</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold">{t.topics.title}</h2>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold"><Phrase>{t.topics.title}</Phrase></h2>
             </motion.div>
 
             <motion.div
@@ -190,7 +191,7 @@ const Advisory = ({ language }) => {
                     </span>
                     {item.name}
                   </h3>
-                  <p className="text-content-3 font-body text-base leading-relaxed">{item.desc}</p>
+                  <p className="text-content-3 font-body text-base leading-relaxed"><Phrase>{item.desc}</Phrase></p>
                 </motion.div>
               ))}
             </motion.div>
@@ -208,9 +209,9 @@ const Advisory = ({ language }) => {
               className="mb-12 max-w-3xl"
             >
               <p className="section-label mb-4">§2</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold mb-6">{t.decline.title}</h2>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold mb-6"><Phrase>{t.decline.title}</Phrase></h2>
               {t.decline.lede ? (
-                <p className="text-lg text-content-3 font-body leading-relaxed">{t.decline.lede}</p>
+                <p className="text-lg text-content-3 font-body leading-relaxed"><Phrase>{t.decline.lede}</Phrase></p>
               ) : null}
             </motion.div>
 
@@ -228,7 +229,7 @@ const Advisory = ({ language }) => {
                   className="flex items-start text-base text-content-2 font-body leading-relaxed"
                 >
                   <span className="text-accent mr-2.5 select-none" aria-hidden="true">—</span>
-                  {item}
+                  <Phrase>{item}</Phrase>
                 </motion.li>
               ))}
             </motion.ul>
@@ -246,7 +247,7 @@ const Advisory = ({ language }) => {
               className="mb-12 max-w-3xl"
             >
               <p className="section-label mb-4">§3</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold">{t.formats.title}</h2>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold"><Phrase>{t.formats.title}</Phrase></h2>
             </motion.div>
 
             <motion.div
@@ -263,9 +264,9 @@ const Advisory = ({ language }) => {
                   className="grid grid-cols-1 md:grid-cols-12 border-b border-line py-6 md:gap-8"
                 >
                   <div className="md:col-span-4 text-xl font-display font-semibold text-content mb-2 md:mb-0">
-                    {name}
+                    <Phrase>{name}</Phrase>
                   </div>
-                  <p className="md:col-span-8 text-content-3 font-body text-base leading-relaxed">{desc}</p>
+                  <p className="md:col-span-8 text-content-3 font-body text-base leading-relaxed"><Phrase>{desc}</Phrase></p>
                 </motion.div>
               ))}
             </motion.div>
@@ -277,7 +278,7 @@ const Advisory = ({ language }) => {
               viewport={{ once: true }}
               className="max-w-4xl mt-8 text-lg text-content-3 font-body leading-relaxed"
             >
-              {t.formats.note}
+              <Phrase>{t.formats.note}</Phrase>
             </motion.p>
           </div>
         </section>
@@ -293,13 +294,13 @@ const Advisory = ({ language }) => {
               className="max-w-3xl"
             >
               <p className="section-label mb-4">§4</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold mb-8">{t.coi.title}</h2>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold mb-8"><Phrase>{t.coi.title}</Phrase></h2>
               {t.coi.paragraphs.map((paragraph) => (
                 <p
                   key={paragraph.slice(0, 24)}
                   className="text-base text-content-2 font-body leading-relaxed mb-5 last:mb-0"
                 >
-                  {paragraph}
+                  <Phrase>{paragraph}</Phrase>
                 </p>
               ))}
             </motion.div>
@@ -314,14 +315,14 @@ const Advisory = ({ language }) => {
               <span className="block mb-8" aria-hidden="true">
                 <Monogram dark className="text-5xl" />
               </span>
-              <p className="section-label mb-6">{t.cta.label}</p>
+              <p className="section-label mb-6"><Phrase>{t.cta.label}</Phrase></p>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="inline-block font-display font-semibold text-2xl md:text-3xl text-content border-b-2 border-accent pb-2 hover:text-accent transition-colors break-all"
               >
                 {CONTACT_EMAIL}
               </a>
-              <p className="mt-8 text-content-3 font-body text-base">{t.cta.office}</p>
+              <p className="mt-8 text-content-3 font-body text-base"><Phrase>{t.cta.office}</Phrase></p>
             </motion.div>
           </div>
         </section>

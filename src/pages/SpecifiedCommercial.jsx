@@ -1,4 +1,5 @@
 import SEO from '../components/SEO';
+import Phrase from '../components/Phrase';
 
 const SpecifiedCommercial = ({ language }) => {
   const content = {
@@ -147,12 +148,12 @@ const SpecifiedCommercial = ({ language }) => {
           {/* ——— Document header ——— */}
           <header className="mb-12">
             <p className="section-label mb-6">
-              {language === 'ja' ? '加藤事務所 — 公式文書' : 'Katoh Office — Official Document'}
+              <Phrase>{language === 'ja' ? '加藤事務所 — 公式文書' : 'Katoh Office — Official Document'}</Phrase>
             </p>
             <h1 className="text-3xl md:text-4xl font-display font-semibold leading-snug mb-5">
-              {t.title}
+              <Phrase>{t.title}</Phrase>
             </h1>
-            <p className="text-sm text-content-4 font-body">{t.lastUpdated}</p>
+            <p className="text-sm text-content-4 font-body"><Phrase>{t.lastUpdated}</Phrase></p>
             <div className="rule-double mt-8"></div>
           </header>
 
@@ -165,11 +166,11 @@ const SpecifiedCommercial = ({ language }) => {
                 </dt>
                 <dd className="sm:col-span-8">
                   <p className="text-content-2 font-body text-base whitespace-pre-line leading-relaxed">
-                    {section.value}
+                    <Phrase>{section.value}</Phrase>
                   </p>
                   {section.subtext && (
                     <p className="text-sm text-content-4 font-body mt-2 leading-relaxed">
-                      {section.subtext}
+                      <Phrase>{section.subtext}</Phrase>
                     </p>
                   )}
                 </dd>
@@ -180,7 +181,7 @@ const SpecifiedCommercial = ({ language }) => {
           {/* ——— Additional notes ——— */}
           <div className="mt-12 border-l-2 border-accent pl-6">
             <h2 className="text-lg font-display font-semibold text-content mb-3">
-              {language === 'ja' ? 'お問い合わせ' : 'Contact'}
+              <Phrase>{language === 'ja' ? 'お問い合わせ' : 'Contact'}</Phrase>
             </h2>
             <p className="text-content-3 font-body text-base leading-relaxed">
               {language === 'ja'
