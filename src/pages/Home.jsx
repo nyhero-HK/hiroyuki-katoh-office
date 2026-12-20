@@ -67,12 +67,20 @@ const Home = ({ language }) => {
           desc: 'あすも「行ける」頭と身体を保つ。病気になる前の方へ、動く・食べる・眠る・頭とつながり・見分けるの5つの柱で、長く元気に動き冴えた頭で暮らすための確かな情報を届けます。',
           cta: 'サイトを見る',
         },
-        youtube: {
-          name: 'YouTube — @no-porosis',
-          url: 'https://www.youtube.com/@no-porosis',
-          desc: '骨粗鬆症の治療薬・検査・疾患をテーマにした動画解説。処方された薬の名前で検索する患者さんに、専門医の解説を届けます。',
-          cta: 'チャンネルを見る',
-        },
+        youtubes: [
+          {
+            name: 'YouTube — @SCSforLCS',
+            url: 'https://www.youtube.com/@SCSforLCS',
+            desc: '腰痛・脊柱管狭窄症と脊髄刺激療法をテーマにした動画解説。「腰痛・狭窄症 相談室」の記事と合わせて、専門医の解説を届けます。',
+            cta: 'チャンネルを見る',
+          },
+          {
+            name: 'YouTube — @no-porosis',
+            url: 'https://www.youtube.com/@no-porosis',
+            desc: '骨粗鬆症の治療薬・検査・疾患をテーマにした動画解説。処方された薬の名前で検索する患者さんに、専門医の解説を届けます。',
+            cta: 'チャンネルを見る',
+  },
+        ],
         features: [
           { title: '専門家による教育コンテンツ', desc: '脊椎外科医が執筆した記事・解説で、疾患と治療を体系的に理解できる構成' },
           { title: 'エビデンスベース', desc: '最新の臨床研究と25年以上の実臨床経験に基づく正確な医学情報' },
@@ -189,12 +197,20 @@ const Home = ({ language }) => {
           desc: 'Staying able to go out tomorrow, too — a Japanese-language site for people 50 and over, built on five pillars (move, eat, sleep, mind & connection, and telling good health information from bad) to keep body and mind working for the long run.',
           cta: 'Visit the site',
         },
-        youtube: {
-          name: 'YouTube — @no-porosis',
-          url: 'https://www.youtube.com/@no-porosis',
-          desc: 'Video explainers on osteoporosis medications, tests, and the disease itself — reaching patients who search for the name of the drug they were just prescribed.',
-          cta: 'Visit the channel',
-        },
+        youtubes: [
+          {
+            name: 'YouTube — @SCSforLCS',
+            url: 'https://www.youtube.com/@SCSforLCS',
+            desc: 'Video explainers on low back pain, spinal stenosis and spinal cord stimulation, alongside the SCS for LCS articles.',
+            cta: 'Visit the channel',
+          },
+          {
+            name: 'YouTube — @no-porosis',
+            url: 'https://www.youtube.com/@no-porosis',
+            desc: 'Video explainers on osteoporosis medications, tests, and the disease itself — reaching patients who search for the name of the drug they were just prescribed.',
+            cta: 'Visit the channel',
+  },
+        ],
         features: [
           { title: 'Expert-Authored Content', desc: 'Articles and explainers written by a spine surgeon, structured for systematic understanding' },
           { title: 'Evidence-Based', desc: 'Accurate medical information grounded in current research and 25+ years of clinical practice' },
@@ -505,32 +521,35 @@ const Home = ({ language }) => {
               </span>
             </motion.a>
 
-            {/* YouTube row */}
+            {/* YouTube rows */}
+            {t.projects.youtubes.map((yt, i) => (
             <motion.a
+              key={yt.url}
               variants={rise}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              href={t.projects.youtube.url}
+              href={yt.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group panel panel-hover flex flex-col sm:flex-row sm:items-center gap-6 p-8 mb-16"
+              className={`group panel panel-hover flex flex-col sm:flex-row sm:items-center gap-6 p-8 ${i === t.projects.youtubes.length - 1 ? 'mb-16' : 'mb-8'}`}
             >
               <div className="shrink-0 w-14 h-14 bg-accent flex items-center justify-center" aria-hidden="true">
-                <svg className="w-7 h-7 text-content" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-7 h-7 text-accent-ink" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M8 5.14v13.72L19 12 8 5.14z" />
                 </svg>
               </div>
               <div className="flex-grow">
                 <h3 className="text-xl font-display font-semibold text-content group-hover:text-accent transition-colors mb-1">
-                  <Phrase>{t.projects.youtube.name}</Phrase>
+                  <Phrase>{yt.name}</Phrase>
                 </h3>
-                <p className="text-content-3 font-body text-base leading-relaxed"><Phrase>{t.projects.youtube.desc}</Phrase></p>
+                <p className="text-content-3 font-body text-base leading-relaxed"><Phrase>{yt.desc}</Phrase></p>
               </div>
               <span className="shrink-0 font-body font-bold text-sm text-accent group-hover:text-accent whitespace-nowrap">
-                {t.projects.youtube.cta} ↗
+                {yt.cta} ↗
               </span>
             </motion.a>
+            ))}
 
             {/* Editorial numbered features — `pin`: the frame holds, the four
                 claims cross over inside it. Below md, and under reduced motion,
