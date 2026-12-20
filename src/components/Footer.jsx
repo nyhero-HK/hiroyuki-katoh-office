@@ -53,6 +53,7 @@ const Footer = ({ language }) => {
     { name: 'NO-POROSIS', url: 'https://no-porosis.com/' },
     { name: 'porosis-care', url: 'https://porosis-care.com/' },
     { name: 'あすもおでかけ', url: 'https://asumo-odekake.jp/' },
+    { name: 'YouTube @SCSforLCS', url: 'https://www.youtube.com/@SCSforLCS' },
     { name: 'YouTube @no-porosis', url: 'https://www.youtube.com/@no-porosis' },
   ];
 
