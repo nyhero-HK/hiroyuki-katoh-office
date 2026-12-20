@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import SEO from '../components/SEO';
 import Monogram from '../components/Monogram';
+import Phrase from '../components/Phrase';
 
 const Services = ({ language }) => {
   const content = {
@@ -418,12 +419,12 @@ const Services = ({ language }) => {
               transition={{ duration: 0.7, ease: 'easeOut' }}
               className="max-w-3xl"
             >
-              <p className="section-label mb-6">{t.hero.subtitle}</p>
+              <p className="section-label mb-6"><Phrase>{t.hero.subtitle}</Phrase></p>
               <h1 className="text-4xl md:text-5xl font-display font-semibold leading-[1.2] mb-8">
-                <span className="inline-block">{t.hero.title}</span>
+                <span className="inline-block"><Phrase>{t.hero.title}</Phrase></span>
               </h1>
               <p className="text-lg text-content-3 font-body leading-relaxed">
-                {t.intro.text}
+                <Phrase>{t.intro.text}</Phrase>
               </p>
             </motion.div>
           </div>
@@ -454,9 +455,9 @@ const Services = ({ language }) => {
                     </span>
                   </div>
                   <div className="md:col-span-10 max-w-3xl">
-                    <p className="section-label mb-4">§{serviceIndex + 1} {service.subtitle}</p>
-                    <h2 className="text-3xl md:text-4xl font-display font-semibold mb-6">{service.title}</h2>
-                    <p className="text-lg text-content-3 font-body leading-relaxed">{service.description}</p>
+                    <p className="section-label mb-4">§{serviceIndex + 1} <Phrase>{service.subtitle}</Phrase></p>
+                    <h2 className="text-3xl md:text-4xl font-display font-semibold mb-6"><Phrase>{service.title}</Phrase></h2>
+                    <p className="text-lg text-content-3 font-body leading-relaxed"><Phrase>{service.description}</Phrase></p>
                   </div>
                 </div>
               </motion.div>
@@ -481,7 +482,7 @@ const Services = ({ language }) => {
                       {feature.details.map((detail, detailIndex) => (
                         <li key={detailIndex} className="flex items-start text-base text-content-2 font-body leading-relaxed">
                           <span className="text-accent mr-2.5 select-none" aria-hidden="true">—</span>
-                          {detail}
+                          <Phrase>{detail}</Phrase>
                         </li>
                       ))}
                     </ul>
@@ -501,7 +502,7 @@ const Services = ({ language }) => {
                   <div className="text-2xl md:text-3xl font-display font-semibold text-content">{service.pricing.type}</div>
                 </div>
                 <div className="md:col-span-8 py-2 pb-8 md:py-8 md:pl-8">
-                  <p className="text-content-3 font-body text-base leading-relaxed">{service.pricing.note}</p>
+                  <p className="text-content-3 font-body text-base leading-relaxed"><Phrase>{service.pricing.note}</Phrase></p>
                 </div>
               </motion.div>
             </div>
@@ -519,7 +520,7 @@ const Services = ({ language }) => {
               className="mb-16 max-w-3xl"
             >
               <p className="section-label mb-4">§4</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold">{t.process.title}</h2>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold"><Phrase>{t.process.title}</Phrase></h2>
             </motion.div>
 
             <motion.ol
@@ -532,10 +533,10 @@ const Services = ({ language }) => {
               {t.process.steps.map((step) => (
                 <motion.li key={step.number} variants={rise} className="border-t-2 border-line-strong pt-6">
                   <div className="font-display italic text-3xl text-content-4 mb-4 select-none" aria-hidden="true">
-                    {step.number}
+                    <Phrase>{step.number}</Phrase>
                   </div>
-                  <h3 className="text-xl font-display font-semibold text-content mb-3">{step.title}</h3>
-                  <p className="text-content-3 font-body text-base leading-relaxed">{step.desc}</p>
+                  <h3 className="text-xl font-display font-semibold text-content mb-3"><Phrase>{step.title}</Phrase></h3>
+                  <p className="text-content-3 font-body text-base leading-relaxed"><Phrase>{step.desc}</Phrase></p>
                 </motion.li>
               ))}
             </motion.ol>
@@ -553,7 +554,7 @@ const Services = ({ language }) => {
               className="mb-16 max-w-3xl"
             >
               <p className="section-label mb-4">§5</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold">{t.why.title}</h2>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold"><Phrase>{t.why.title}</Phrase></h2>
             </motion.div>
 
             <motion.div
@@ -567,8 +568,8 @@ const Services = ({ language }) => {
                 <motion.div key={reason.title} variants={rise} className="flex items-baseline">
                   <span className="shrink-0 text-accent font-display mr-3 select-none" aria-hidden="true">¶</span>
                   <div>
-                    <h3 className="text-xl font-display font-semibold text-content mb-2">{reason.title}</h3>
-                    <p className="text-content-3 font-body text-base leading-relaxed">{reason.desc}</p>
+                    <h3 className="text-xl font-display font-semibold text-content mb-2"><Phrase>{reason.title}</Phrase></h3>
+                    <p className="text-content-3 font-body text-base leading-relaxed"><Phrase>{reason.desc}</Phrase></p>
                   </div>
                 </motion.div>
               ))}
@@ -585,13 +586,13 @@ const Services = ({ language }) => {
                 <Monogram dark className="text-5xl" />
               </span>
               <h2 className="text-3xl md:text-4xl font-display font-semibold text-content mb-6 leading-snug">
-                <span className="inline-block">{t.cta.titleLines[0]}</span>
+                <span className="inline-block"><Phrase>{t.cta.titleLines[0]}</Phrase></span>
                 {t.cta.titleLines[1] ? (
                   <span className="inline-block">{'\u00A0'}{t.cta.titleLines[1]}</span>
                 ) : null}
               </h2>
               <p className="text-lg text-content-3 font-body mb-12 max-w-2xl mx-auto leading-relaxed">
-                {t.cta.subtitle}
+                <Phrase>{t.cta.subtitle}</Phrase>
               </p>
               <Link
                 to="/support"

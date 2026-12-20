@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
-import hiroPhoto from '../assets/Katoh2.jpeg';
+import { motion, useScroll, useReducedMotion } from 'framer-motion'
+import hiroPhoto from '../assets/Katoh-bust.jpg';
 import asumoMark from '../assets/asumo-mark.svg';
 import SEO from '../components/SEO';
 import Monogram from '../components/Monogram';
 import { Assemble, Count, Cue, Kinetic, Plane } from '../scroll/devices';
 import { useLerped } from '../scroll/useLerped';
+import Phrase from '../components/Phrase';
 
 const Home = ({ language }) => {
   const content = {
@@ -105,39 +106,8 @@ const Home = ({ language }) => {
           },
         ],
       },
-      academic: {
-        label: '§3 大学での活動',
-        title: '医学教育学の実践',
-        note: '以下は東海大学医学部における教育・研究活動です（大学の職務として実施しており、事務所のサービスではありません）。',
-        items: [
-          {
-            name: '医学教育FD基礎講座（オンライン）',
-            desc: '医学部教員向けファカルティ・ディベロップメントのオンライン講座。動画教材と体系的カリキュラムで構成。',
-            status: 'fd.tokai-meded.jp',
-            url: 'https://fd.tokai-meded.jp',
-          },
-          {
-            name: 'Clinical English',
-            desc: '医学生・医療者向け臨床英語学習アプリ。1,600語以上の医学用語を間隔反復で習得。',
-            status: 'english.tokai-meded.jp',
-            url: 'https://english.tokai-meded.jp',
-          },
-          {
-            name: '臨床実習評価システム',
-            desc: '整形外科クリニカルクラークシップの学生評価をデジタル化するシステム。学内運用。',
-            status: '学内システム',
-            url: null,
-          },
-          {
-            name: '東海大学 医学教育学サイト',
-            desc: '医学教育学領域の活動・教育プログラムを紹介する公式サイト。',
-            status: 'tokai-meded.jp',
-            url: 'https://tokai-meded.jp',
-          },
-        ],
-      },
       credentials: {
-        label: '§4 実績と信頼',
+        label: '§3 実績と信頼',
         title: '臨床・教育・研究の確かな専門性',
         stats: [
           { number: '25+', label: '年の臨床経験' },
@@ -258,39 +228,8 @@ const Home = ({ language }) => {
           },
         ],
       },
-      academic: {
-        label: '§3 Academic Activities',
-        title: 'Medical education in practice',
-        note: 'The following are educational and research activities at Tokai University School of Medicine, conducted in my university role — they are not services of this office.',
-        items: [
-          {
-            name: 'Faculty Development Online Course',
-            desc: 'An online FD core course for medical school faculty, built on video lectures and a structured curriculum.',
-            status: 'fd.tokai-meded.jp',
-            url: 'https://fd.tokai-meded.jp',
-          },
-          {
-            name: 'Clinical English',
-            desc: 'A clinical English learning app for medical students and professionals — 1,600+ terms with spaced repetition.',
-            status: 'english.tokai-meded.jp',
-            url: 'https://english.tokai-meded.jp',
-          },
-          {
-            name: 'Clerkship Evaluation System',
-            desc: 'Digitizing student evaluation for the orthopedic clinical clerkship. Internal university system.',
-            status: 'Internal system',
-            url: null,
-          },
-          {
-            name: 'Tokai Medical Education Website',
-            desc: 'The official site introducing the Department of Medical Education and its programs.',
-            status: 'tokai-meded.jp',
-            url: 'https://tokai-meded.jp',
-          },
-        ],
-      },
       credentials: {
-        label: '§4 Credentials',
+        label: '§3 Credentials',
         title: 'Proven expertise across clinical care, education, and research',
         stats: [
           { number: '25+', label: 'Years of Clinical Experience' },
@@ -335,7 +274,6 @@ const Home = ({ language }) => {
   // prefers-reduced-motion collapses all of it to the static composition.
   const reduce = useReducedMotion();
   const heroRef = useRef(null);
-  const plateRef = useRef(null);
 
   const { scrollYProgress: heroRaw } = useScroll({
     target: heroRef,
@@ -413,15 +351,6 @@ const Home = ({ language }) => {
     offset: ['start 90%', 'start 45%'],
   });
 
-  const { scrollYProgress: plateRaw } = useScroll({
-    target: plateRef,
-    offset: ['start end', 'start 86%'],
-  });
-  const plateP = useLerped(plateRaw, { off: reduce });
-  // the plate does not fade in; it is uncovered, which is a change of state
-  const plateClip = useTransform(plateP, [0, 1],
-    reduce ? ['inset(0% 0 0 0)', 'inset(0% 0 0 0)'] : ['inset(100% 0 0 0)', 'inset(0% 0 0 0)']);
-
   return (
     <>
       <SEO
@@ -432,8 +361,24 @@ const Home = ({ language }) => {
       />
       <div className="min-h-screen">
         {/* ——— Hero ——— */}
-        <section ref={heroRef} className="relative bg-ground overflow-hidden">
-          <Plane progress={heroP} rate={GROUND_RATE} className="absolute inset-0 -top-32 -bottom-32 bg-ruled" aria-hidden="true" />
+        {/* Screen mode: night → cobalt → sky, with 1px sky line art. */}
+        <section ref={heroRef} className="on-plate screen-glow relative overflow-hidden">
+          <Plane progress={heroP} rate={GROUND_RATE} className="absolute inset-x-0 bottom-0 h-[55%] pointer-events-none" aria-hidden="true">
+            <svg className="w-full h-full" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+              <g stroke="rgb(156 201 255)" strokeWidth="1" fill="none" vectorEffect="non-scaling-stroke">
+                <line x1="0" y1="105" x2="1440" y2="105" opacity=".16" />
+                <line x1="0" y1="210" x2="1440" y2="210" opacity=".16" />
+                <line x1="0" y1="315" x2="1440" y2="315" opacity=".16" />
+                <path d="M0 400 C 240 396, 420 372, 600 320 S 900 170, 1100 120 S 1340 70, 1440 60" opacity=".75" />
+                <path d="M0 412 C 300 410, 520 392, 720 352 S 1040 250, 1240 212 S 1400 196, 1440 192" opacity=".45" />
+              </g>
+            </svg>
+          </Plane>
+          {language === 'ja' && (
+            <p className="hidden xl:block absolute top-36 right-8 font-display text-lg text-content tracking-[0.32em] [writing-mode:vertical-rl] opacity-90" aria-hidden="true">
+              専門医が、自ら書く。
+            </p>
+          )}
           <Cue progress={heroP} spec="0 0.92 0" className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 pb-24">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
               <motion.div
@@ -442,13 +387,13 @@ const Home = ({ language }) => {
                 transition={{ duration: 0.7, ease: 'easeOut' }}
                 className="lg:col-span-7"
               >
-                <p className="section-label mb-6">{t.hero.kicker}</p>
+                <p className="section-label mb-6"><Phrase>{t.hero.kicker}</Phrase></p>
                 <h1 className="text-3xl sm:text-4xl lg:text-[2.9rem] xl:text-5xl font-display font-semibold leading-[1.2] mb-8">
                   <Kinetic still={reduce} lines={[t.hero.title]} delay={0.1} />
-                  <Kinetic still={reduce} lines={[t.hero.titleHighlight]} delay={0.22} className="block mt-2 text-accent" />
+                  <Kinetic still={reduce} lines={[t.hero.titleHighlight]} delay={0.22} className="block mt-2" />
                 </h1>
                 <p className="text-lg md:text-lg text-content-3 font-body mb-10 max-w-xl leading-relaxed">
-                  {t.hero.subtitle}
+                  <Phrase>{t.hero.subtitle}</Phrase>
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Link to="/patient-education" className="btn-ink text-lg">
@@ -468,28 +413,20 @@ const Home = ({ language }) => {
                 className="lg:col-span-5"
               >
                 <Plane progress={heroP} rate={PLATE_RATE} className="relative max-w-sm mx-auto lg:ml-auto">
-                  <figure className="plate relative">
+                  <figure className="relative border border-line-strong/60 p-2.5">
                     <img
                       src={hiroPhoto}
                       alt={language === 'ja' ? '加藤裕幸' : 'Hiroyuki Katoh'}
                       className="w-full h-auto"
                     />
                     <figcaption className="fig-caption pt-3 px-1">
-                      {t.hero.figCaption}
+                      <Phrase>{t.hero.figCaption}</Phrase>
                     </figcaption>
-                    {/* Monogram chip overlapping the plate corner */}
-                    <span className="absolute -top-4 -right-4 bg-ground border border-line px-3 py-2" aria-hidden="true">
-                      <Monogram className="text-2xl" />
-                    </span>
                   </figure>
                 </Plane>
               </motion.div>
             </div>
           </Cue>
-          {/* Section close rule */}
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="rule-double"></div>
-          </div>
         </section>
 
         {/* ——— §1 Patient Education Platforms ——— */}
@@ -502,9 +439,9 @@ const Home = ({ language }) => {
               viewport={{ once: true }}
               className="mb-16 max-w-3xl"
             >
-              <p className="section-label mb-4">{t.projects.label}</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold mb-6">{t.projects.title}</h2>
-              <p className="text-lg text-content-3 font-body leading-relaxed">{t.projects.subtitle}</p>
+              <p className="section-label mb-4"><Phrase>{t.projects.label}</Phrase></p>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold mb-6"><Phrase>{t.projects.title}</Phrase></h2>
+              <p className="text-lg text-content-3 font-body leading-relaxed"><Phrase>{t.projects.subtitle}</Phrase></p>
             </motion.div>
 
             {/* Three site cards */}
@@ -526,12 +463,12 @@ const Home = ({ language }) => {
                 >
                   <div className="flex items-start justify-between mb-1">
                     <h3 className="text-2xl font-display font-semibold text-content group-hover:text-accent transition-colors">
-                      {site.name}
+                      <Phrase>{site.name}</Phrase>
                     </h3>
                     <span className="text-content-4 group-hover:text-accent group-hover:translate-x-1 transition-all font-display" aria-hidden="true">↗</span>
                   </div>
-                  <p className="text-sm font-body font-bold text-accent tracking-wide mb-4">{site.tagline}</p>
-                  <p className="text-content-3 font-body text-base leading-relaxed mb-6 flex-grow">{site.desc}</p>
+                  <p className="text-sm font-body font-bold text-accent tracking-wide mb-4"><Phrase>{site.tagline}</Phrase></p>
+                  <p className="text-content-3 font-body text-base leading-relaxed mb-6 flex-grow"><Phrase>{site.desc}</Phrase></p>
                   <div className="rule-fine pt-4 flex gap-8">
                     {site.stats.map((s) => (
                       <div key={s.label}>
@@ -558,10 +495,10 @@ const Home = ({ language }) => {
               <img src={asumoMark} alt="" aria-hidden="true" className="shrink-0 w-14 h-14" />
               <div className="flex-grow">
                 <h3 className="text-xl font-display font-semibold text-content group-hover:text-accent transition-colors mb-1">
-                  {t.projects.asumo.name}
+                  <Phrase>{t.projects.asumo.name}</Phrase>
                 </h3>
-                <p className="text-sm font-body font-bold text-accent tracking-wide mb-2">{t.projects.asumo.tagline}</p>
-                <p className="text-content-3 font-body text-base leading-relaxed">{t.projects.asumo.desc}</p>
+                <p className="text-sm font-body font-bold text-accent tracking-wide mb-2"><Phrase>{t.projects.asumo.tagline}</Phrase></p>
+                <p className="text-content-3 font-body text-base leading-relaxed"><Phrase>{t.projects.asumo.desc}</Phrase></p>
               </div>
               <span className="shrink-0 font-body font-bold text-sm text-accent group-hover:text-accent whitespace-nowrap">
                 {t.projects.asumo.cta} ↗
@@ -586,9 +523,9 @@ const Home = ({ language }) => {
               </div>
               <div className="flex-grow">
                 <h3 className="text-xl font-display font-semibold text-content group-hover:text-accent transition-colors mb-1">
-                  {t.projects.youtube.name}
+                  <Phrase>{t.projects.youtube.name}</Phrase>
                 </h3>
-                <p className="text-content-3 font-body text-base leading-relaxed">{t.projects.youtube.desc}</p>
+                <p className="text-content-3 font-body text-base leading-relaxed"><Phrase>{t.projects.youtube.desc}</Phrase></p>
               </div>
               <span className="shrink-0 font-body font-bold text-sm text-accent group-hover:text-accent whitespace-nowrap">
                 {t.projects.youtube.cta} ↗
@@ -619,10 +556,10 @@ const Home = ({ language }) => {
                             {['i', 'ii', 'iii', 'iv'][index]}.
                           </span>
                           <h3 className="text-xl md:text-2xl font-display font-semibold mb-3 text-content">
-                            {feature.title}
+                            <Phrase>{feature.title}</Phrase>
                           </h3>
                           <p className="text-content-3 font-body text-base leading-relaxed">
-                            {feature.desc}
+                            <Phrase>{feature.desc}</Phrase>
                           </p>
                         </li>
                       </Assemble>
@@ -649,8 +586,8 @@ const Home = ({ language }) => {
                       {['i', 'ii', 'iii', 'iv'][index]}.
                     </span>
                     <div>
-                      <h3 className="text-lg font-display font-semibold mb-1 text-content">{feature.title}</h3>
-                      <p className="text-content-3 font-body text-sm leading-relaxed">{feature.desc}</p>
+                      <h3 className="text-lg font-display font-semibold mb-1 text-content"><Phrase>{feature.title}</Phrase></h3>
+                      <p className="text-content-3 font-body text-sm leading-relaxed"><Phrase>{feature.desc}</Phrase></p>
                     </div>
                   </motion.li>
                 ))}
@@ -667,9 +604,8 @@ const Home = ({ language }) => {
           </div>
         </section>
 
-        {/* ——— §2 Services — the peak: the one inverted field on the page ——— */}
-        <motion.section ref={plateRef} style={{ clipPath: plateClip }} className="on-plate relative py-28 md:py-40 bg-ground overflow-hidden">
-          <div className="absolute inset-0 bg-noise" aria-hidden="true"></div>
+        {/* ——— §2 Services ——— */}
+        <section className="relative py-28 md:py-36 bg-ground border-t border-line">
           <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               variants={rise}
@@ -678,11 +614,11 @@ const Home = ({ language }) => {
               viewport={{ once: true }}
               className="mb-20 max-w-3xl"
             >
-              <p className="section-label mb-5 text-accent">{t.services.label}</p>
+              <p className="section-label mb-5 text-accent"><Phrase>{t.services.label}</Phrase></p>
               <h2 className="text-4xl md:text-5xl font-display font-semibold text-content leading-[1.2]">
                 {t.services.titleLines.map((line, i) => (
                   <span key={i} className="inline-block">
-                    {line}
+                    <Phrase>{line}</Phrase>
                   </span>
                 ))}
               </h2>
@@ -714,9 +650,9 @@ const Home = ({ language }) => {
                   </div>
                   <div className="md:col-span-10 max-w-3xl">
                     <h3 className="text-2xl md:text-3xl font-display font-semibold text-content mb-4">
-                      {service.title}
+                      <Phrase>{service.title}</Phrase>
                     </h3>
-                    <p className="text-content-2 font-body leading-relaxed mb-5">{service.desc}</p>
+                    <p className="text-content-2 font-body leading-relaxed mb-5"><Phrase>{service.desc}</Phrase></p>
                     {/* run-on列挙(md+) / 箇条書き(mobile) — 区切りが行頭に落ちないよう項目と一体で折る */}
                     <p className="font-body text-sm text-content-3 leading-loose">
                       {service.details.map((detail, i) => (
@@ -736,70 +672,9 @@ const Home = ({ language }) => {
               ))}
             </motion.div>
           </div>
-        </motion.section>
-
-        {/* ——— §3 Academic Activities ——— */}
-        <section className="py-24 bg-ground">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              variants={rise}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="mb-12 max-w-3xl"
-            >
-              <p className="section-label mb-4">{t.academic.label}</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold mb-6">{t.academic.title}</h2>
-              <p className="text-sm text-content-4 font-body leading-relaxed border-l-2 border-accent pl-4">
-                {t.academic.note}
-              </p>
-            </motion.div>
-
-            <motion.div
-              variants={stagger}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="divide-y divide-line border-y border-line"
-            >
-              {t.academic.items.map((item) => {
-                const inner = (
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-6 md:items-baseline">
-                    <h3 className={`md:col-span-4 text-xl font-display font-semibold ${item.url ? 'group-hover:text-accent transition-colors' : ''} text-content`}>
-                      {item.name}
-                    </h3>
-                    <p className="md:col-span-6 text-content-3 font-body text-base leading-relaxed">{item.desc}</p>
-                    <p className="md:col-span-2 md:text-right text-sm font-body">
-                      {item.url ? (
-                        <span className="text-accent font-bold group-hover:text-accent">{item.status} ↗</span>
-                      ) : (
-                        <span className="text-content-4">{item.status}</span>
-                      )}
-                    </p>
-                  </div>
-                );
-                return item.url ? (
-                  <motion.a
-                    key={item.name}
-                    variants={rise}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block hover:bg-surface transition-colors -mx-4 px-4"
-                  >
-                    {inner}
-                  </motion.a>
-                ) : (
-                  <motion.div key={item.name} variants={rise} className="-mx-4 px-4">
-                    {inner}
-                  </motion.div>
-                );
-              })}
-            </motion.div>
-          </div>
         </section>
 
-        {/* ——— §4 Credentials ——— */}
+        {/* ——— §3 Credentials ——— */}
         <section className="py-24 bg-surface border-t border-line">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
@@ -809,8 +684,8 @@ const Home = ({ language }) => {
               viewport={{ once: true }}
               className="mb-16 max-w-3xl"
             >
-              <p className="section-label mb-4">{t.credentials.label}</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold">{t.credentials.title}</h2>
+              <p className="section-label mb-4"><Phrase>{t.credentials.label}</Phrase></p>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold"><Phrase>{t.credentials.title}</Phrase></h2>
             </motion.div>
 
             {/* Stats — set like a data table in a paper */}
@@ -840,12 +715,12 @@ const Home = ({ language }) => {
               viewport={{ once: true }}
               className="max-w-4xl"
             >
-              <h3 className="text-2xl font-display font-semibold mb-8">{t.credentials.highlights.title}</h3>
+              <h3 className="text-2xl font-display font-semibold mb-8"><Phrase>{t.credentials.highlights.title}</Phrase></h3>
               <div className="grid md:grid-cols-2 gap-x-12 gap-y-5">
                 {t.credentials.highlights.items.map((item, index) => (
                   <div key={index} className="flex items-baseline">
                     <span className="shrink-0 text-accent font-display mr-3 select-none" aria-hidden="true">¶</span>
-                    <p className="text-content-2 font-body leading-relaxed">{item}</p>
+                    <p className="text-content-2 font-body leading-relaxed"><Phrase>{item}</Phrase></p>
                   </div>
                 ))}
               </div>
@@ -853,26 +728,24 @@ const Home = ({ language }) => {
           </div>
         </section>
 
-        {/* ——— CTA ——— */}
-        {/* ——— Close — on paper, so the ink footer reads as a colophon, not a continuation ——— */}
-        <section className="relative py-28 bg-surface-2 bg-ruled overflow-hidden border-t border-line">
+        {/* ——— Close — screen mode again, so the page ends on the light ——— */}
+        <section className="on-plate screen-glow-left relative py-28 overflow-hidden">
           <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <motion.div variants={rise} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-              <span className="block mb-8" aria-hidden="true">
+              <span className="flex justify-center mb-8" aria-hidden="true">
                 <Monogram className="text-5xl" />
               </span>
               <h2 className="text-3xl md:text-4xl font-display font-semibold text-content mb-6 leading-snug">
-                <span className="inline-block">{t.cta.titleLines[0]}</span>{' '}
-                <span className="inline-block">{t.cta.titleLines[1]}</span>
+                <span className="inline-block"><Phrase>{t.cta.titleLines[0]}</Phrase></span>{' '}
+                <span className="inline-block"><Phrase>{t.cta.titleLines[1]}</Phrase></span>
               </h2>
               <p className="text-lg text-content-3 font-body mb-12 max-w-2xl mx-auto leading-relaxed">
-                {t.cta.subtitle}
+                <Phrase>{t.cta.subtitle}</Phrase>
               </p>
               <Link to="/support" className="btn-ink text-lg px-10 py-5">
                 {t.cta.button}
                 <span aria-hidden="true">→</span>
               </Link>
-              <div className="rule-double mt-20 max-w-xs mx-auto" aria-hidden="true"></div>
             </motion.div>
           </div>
         </section>

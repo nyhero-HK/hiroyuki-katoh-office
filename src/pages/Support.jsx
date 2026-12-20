@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import SEO from '../components/SEO';
 import Monogram from '../components/Monogram';
+import Phrase from '../components/Phrase';
 
 const Support = ({ language }) => {
   const content = {
@@ -79,12 +80,12 @@ const Support = ({ language }) => {
               transition={{ duration: 0.7, ease: 'easeOut' }}
               className="max-w-3xl"
             >
-              <p className="section-label mb-6">{t.contact.title}</p>
+              <p className="section-label mb-6"><Phrase>{t.contact.title}</Phrase></p>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-semibold leading-snug mb-6">
-                {t.title}
+                <Phrase>{t.title}</Phrase>
               </h1>
               <p className="text-lg text-content-3 font-body leading-relaxed">
-                {t.subtitle}
+                <Phrase>{t.subtitle}</Phrase>
               </p>
             </motion.div>
           </div>
@@ -110,14 +111,14 @@ const Support = ({ language }) => {
               >
                 <Monogram className="text-2xl" />
               </span>
-              <p className="section-label mb-6">{t.contact.email}</p>
+              <p className="section-label mb-6"><Phrase>{t.contact.email}</Phrase></p>
               <a
                 href="mailto:hiroyuki.katoh.office@gmail.com"
                 className="link-editorial inline-block font-display font-semibold text-xl sm:text-2xl break-all mb-4"
               >
                 hiroyuki.katoh.office@gmail.com
               </a>
-              <p className="text-sm text-content-4 font-body leading-relaxed mb-8">{t.contact.response}</p>
+              <p className="text-sm text-content-4 font-body leading-relaxed mb-8"><Phrase>{t.contact.response}</Phrase></p>
               <a href="mailto:hiroyuki.katoh.office@gmail.com" className="btn-ink text-lg">
                 {t.sendEmail}
                 <span aria-hidden="true">→</span>
@@ -140,9 +141,11 @@ const Support = ({ language }) => {
                 </div>
               </div>
               <p className="text-content-3 font-body text-sm leading-relaxed">
-                {language === 'ja'
-                  ? '医療教育コンサルティングと教育ソフトウェアを提供しています。'
-                  : 'Providing medical education consulting and educational software.'}
+                <Phrase>
+                  {language === 'ja'
+                    ? '医療教育コンサルティングと教育ソフトウェアを提供しています。'
+                    : 'Providing medical education consulting and educational software.'}
+                </Phrase>
               </p>
             </motion.div>
           </div>
@@ -159,7 +162,7 @@ const Support = ({ language }) => {
               className="mb-12"
             >
               <p className="section-label mb-4">FAQ</p>
-              <h2 className="text-2xl md:text-3xl font-display font-semibold">{t.faq.title}</h2>
+              <h2 className="text-2xl md:text-3xl font-display font-semibold"><Phrase>{t.faq.title}</Phrase></h2>
             </motion.div>
 
             <motion.div
@@ -178,8 +181,8 @@ const Support = ({ language }) => {
                     {['i', 'ii', 'iii'][index]}.
                   </span>
                   <div>
-                    <h3 className="text-xl font-display font-semibold text-content mb-3">{item.q}</h3>
-                    <p className="text-content-3 font-body leading-relaxed">{item.a}</p>
+                    <h3 className="text-xl font-display font-semibold text-content mb-3"><Phrase>{item.q}</Phrase></h3>
+                    <p className="text-content-3 font-body leading-relaxed"><Phrase>{item.a}</Phrase></p>
                   </div>
                 </motion.div>
               ))}

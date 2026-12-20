@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import hiroPhoto from '../assets/Katoh2.jpeg';
 import SEO from '../components/SEO';
 import Monogram from '../components/Monogram';
+import Phrase from '../components/Phrase';
 
 const About = ({ language }) => {
   const content = {
@@ -252,9 +253,9 @@ const About = ({ language }) => {
               transition={{ duration: 0.7, ease: 'easeOut' }}
               className="max-w-3xl"
             >
-              <p className="section-label mb-6">{t.hero.subtitle}</p>
+              <p className="section-label mb-6"><Phrase>{t.hero.subtitle}</Phrase></p>
               <h1 className="text-4xl md:text-5xl font-display font-semibold leading-[1.2]">
-                <span className="inline-block">{t.hero.title}</span>
+                <span className="inline-block"><Phrase>{t.hero.title}</Phrase></span>
               </h1>
             </motion.div>
           </div>
@@ -282,7 +283,7 @@ const About = ({ language }) => {
                       className="w-full h-auto"
                     />
                     <figcaption className="fig-caption pt-3 px-1">
-                      {language === 'ja' ? '加藤裕幸 — MD, PhD' : 'Hiroyuki Katoh — MD, PhD'}
+                      <Phrase>{language === 'ja' ? '加藤裕幸 — MD, PhD' : 'Hiroyuki Katoh — MD, PhD'}</Phrase>
                     </figcaption>
                     <span className="absolute -top-4 -right-4 bg-ground border border-line px-3 py-2" aria-hidden="true">
                       <Monogram className="text-2xl" />
@@ -299,11 +300,11 @@ const About = ({ language }) => {
                 className="md:col-span-8"
               >
                 <p className="section-label mb-4">§1</p>
-                <h2 className="text-3xl md:text-4xl font-display font-semibold mb-8">{t.bio.title}</h2>
+                <h2 className="text-3xl md:text-4xl font-display font-semibold mb-8"><Phrase>{t.bio.title}</Phrase></h2>
                 <div className="space-y-5 max-w-2xl">
                   {t.bio.content.map((paragraph, index) => (
                     <p key={index} className="text-content-2 font-body text-lg leading-relaxed">
-                      {paragraph}
+                      <Phrase>{paragraph}</Phrase>
                     </p>
                   ))}
                 </div>
@@ -323,7 +324,7 @@ const About = ({ language }) => {
               className="mb-12 max-w-3xl"
             >
               <p className="section-label mb-4">§2</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold">{t.education.title}</h2>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold"><Phrase>{t.education.title}</Phrase></h2>
             </motion.div>
 
             <motion.div
@@ -339,9 +340,9 @@ const About = ({ language }) => {
                   variants={rise}
                   className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-6 md:items-baseline"
                 >
-                  <p className="md:col-span-3 font-display italic text-2xl text-accent">{item.year}</p>
-                  <h3 className="md:col-span-4 text-xl font-display font-semibold text-content">{item.title}</h3>
-                  <p className="md:col-span-5 text-content-3 font-body text-base leading-relaxed">{item.desc}</p>
+                  <p className="md:col-span-3 font-display italic text-2xl text-accent"><Phrase>{item.year}</Phrase></p>
+                  <h3 className="md:col-span-4 text-xl font-display font-semibold text-content"><Phrase>{item.title}</Phrase></h3>
+                  <p className="md:col-span-5 text-content-3 font-body text-base leading-relaxed"><Phrase>{item.desc}</Phrase></p>
                 </motion.div>
               ))}
             </motion.div>
@@ -359,7 +360,7 @@ const About = ({ language }) => {
               className="mb-12 max-w-3xl"
             >
               <p className="section-label mb-4">§3</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold">{t.experience.title}</h2>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold"><Phrase>{t.experience.title}</Phrase></h2>
             </motion.div>
 
             <motion.div
@@ -375,9 +376,9 @@ const About = ({ language }) => {
                   variants={rise}
                   className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-6 md:items-baseline"
                 >
-                  <p className="md:col-span-3 font-display italic text-2xl text-accent">{item.period}</p>
-                  <h3 className="md:col-span-4 text-xl font-display font-semibold text-content">{item.title}</h3>
-                  <p className="md:col-span-5 text-content-3 font-body text-base leading-relaxed">{item.role}</p>
+                  <p className="md:col-span-3 font-display italic text-2xl text-accent"><Phrase>{item.period}</Phrase></p>
+                  <h3 className="md:col-span-4 text-xl font-display font-semibold text-content"><Phrase>{item.title}</Phrase></h3>
+                  <p className="md:col-span-5 text-content-3 font-body text-base leading-relaxed"><Phrase>{item.role}</Phrase></p>
                 </motion.div>
               ))}
             </motion.div>
@@ -395,7 +396,7 @@ const About = ({ language }) => {
               className="mb-16 max-w-3xl"
             >
               <p className="section-label mb-4">§4</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold">{t.expertise.title}</h2>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold"><Phrase>{t.expertise.title}</Phrase></h2>
             </motion.div>
 
             <motion.ol
@@ -411,8 +412,8 @@ const About = ({ language }) => {
                     {['i', 'ii', 'iii', 'iv'][index]}.
                   </span>
                   <div>
-                    <h3 className="text-2xl font-display font-semibold mb-2 text-content">{area.name}</h3>
-                    <p className="text-content-3 font-body leading-relaxed">{area.desc}</p>
+                    <h3 className="text-2xl font-display font-semibold mb-2 text-content"><Phrase>{area.name}</Phrase></h3>
+                    <p className="text-content-3 font-body leading-relaxed"><Phrase>{area.desc}</Phrase></p>
                   </div>
                 </motion.li>
               ))}
@@ -427,7 +428,7 @@ const About = ({ language }) => {
             <motion.div variants={rise} initial="hidden" whileInView="visible" viewport={{ once: true }} className="mb-12">
               <p className="font-body text-sm font-bold tracking-label uppercase text-accent mb-4">§5 {t.philosophy.subtitle}</p>
               <h2 className="text-3xl md:text-4xl font-display font-semibold text-content">
-                <span className="inline-block">{t.philosophy.title}</span>
+                <span className="inline-block"><Phrase>{t.philosophy.title}</Phrase></span>
               </h2>
             </motion.div>
 
@@ -440,7 +441,7 @@ const About = ({ language }) => {
             >
               {t.philosophy.content.map((paragraph, index) => (
                 <motion.p key={index} variants={rise} className="text-content-2 font-body text-lg leading-relaxed">
-                  {paragraph}
+                  <Phrase>{paragraph}</Phrase>
                 </motion.p>
               ))}
             </motion.div>
@@ -458,7 +459,7 @@ const About = ({ language }) => {
               className="mb-12 max-w-3xl"
             >
               <p className="section-label mb-4">§6</p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold">{t.societies.title}</h2>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold"><Phrase>{t.societies.title}</Phrase></h2>
             </motion.div>
 
             <motion.div
@@ -471,7 +472,7 @@ const About = ({ language }) => {
               {t.societies.list.map((society, index) => (
                 <motion.div key={index} variants={rise} className="flex items-baseline">
                   <span className="shrink-0 text-accent font-display mr-3 select-none" aria-hidden="true">¶</span>
-                  <p className="text-content-2 font-body leading-relaxed">{society}</p>
+                  <p className="text-content-2 font-body leading-relaxed"><Phrase>{society}</Phrase></p>
                 </motion.div>
               ))}
             </motion.div>
